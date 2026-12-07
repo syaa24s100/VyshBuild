@@ -1,0 +1,245 @@
+{
+  "info": {
+    "name": "ВышBuild",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "submissionId",
+      "value": ""
+    },
+    {
+      "key": "reportId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Сдать работу (студент)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "student",
+              "value": "Иван Иванов",
+              "type": "text"
+            },
+            {
+              "key": "assignmentId",
+              "value": "DZ-3",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        }
+      },
+      "description": "Выберите .zip с C#-проектом (см. samples/)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j.submission) pm.collectionVariables.set('submissionId', j.submission.id);",
+              "if (j.report) pm.collectionVariables.set('reportId', j.report.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Сдача + отчёт",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions/{{submissionId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions",
+            "{{submissionId}}"
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "3. Скачать исходник",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions/{{submissionId}}/artifact",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions",
+            "{{submissionId}}",
+            "artifact"
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "4. Повторить анализ",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions/{{submissionId}}/reanalyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions",
+            "{{submissionId}}",
+            "reanalyze"
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "5. Build report",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reports/{{reportId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reports",
+            "{{reportId}}"
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "6. Карточка билда (HTML)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reports/{{reportId}}/card",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reports",
+            "{{reportId}}",
+            "card"
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "7. Сводка по заданию (преподаватель)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/assignments/DZ-3/reports",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "assignments",
+            "DZ-3",
+            "reports"
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "8. Сводка: только последние попытки",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/assignments/DZ-3/reports?latestOnly=true",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "assignments",
+            "DZ-3",
+            "reports"
+          ],
+          "query": [
+            {
+              "key": "latestOnly",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "9. Панель по заданию (HTML)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/assignments/DZ-3/dashboard",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "assignments",
+            "DZ-3",
+            "dashboard"
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "10. Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "description": ""
+    }
+  ]
+}

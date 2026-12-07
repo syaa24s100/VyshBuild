@@ -1,0 +1,29 @@
+services:
+  gateway:
+    build: ./src/Gateway
+    ports:
+      - "8080:8080"          # единственная точка входа: http://localhost:8080
+    environment:
+      Services__Store: http://file-storing:8080
+      Services__Analysis: http://file-analysis:8080
+    depends_on:
+      - file-storing
+      - file-analysis
+
+  file-storing:
+    build: ./src/FileStoring
+    environment:
+      Storage__Root: /data
+    volumes:
+      - storing-data:/data   # собственное хранилище сервиса (файлы + метаданные сдач)
+
+  file-analysis:
+    build: ./src/FileAnalysis
+    environment:
+      Storage__Root: /data
+    volumes:
+      - analysis-data:/data  # собственное хранилище сервиса (отчёты)
+
+volumes:
+  storing-data:
+  analysis-data:
